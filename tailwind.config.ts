@@ -1,8 +1,10 @@
 import type { Config } from "tailwindcss";
 
-import svgToDataUri  from "mini-svg-data-uri";
 import colors from "tailwindcss/colors";
 
+// CommonJS package: require it so the default export resolves the same way
+// whether Tailwind loads this file with jiti or Node's native TypeScript support.
+const svgToDataUri = require("mini-svg-data-uri");
 const {
   default: flattenColorPalette,
 } = require("tailwindcss/lib/util/flattenColorPalette");

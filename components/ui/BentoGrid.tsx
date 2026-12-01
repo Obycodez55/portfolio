@@ -4,8 +4,12 @@ import { cn } from "@/utils/cn";
 import { BackgroundGradientAnimation } from "./GradientBg";
 import { GridGlobe } from "./GridGlobe";
 import { useCallback, useState } from "react";
+import dynamic from "next/dynamic";
 import animationData from "../../data/confetti.json";
-import Lottie from "react-lottie";
+
+// lottie-web touches `document` as soon as it is imported, so keep it out of
+// the server render.
+const Lottie = dynamic(() => import("react-lottie"), { ssr: false });
 import MagicButton from "./MagicButton";
 import { IoCopyOutline } from "react-icons/io5";
 
@@ -150,7 +154,8 @@ export const BentoGridItem = ({
           {id === 6 && (
             <div className="mt-5 relative">
               <div className={`absolute -bottom-5 right-0`}>
-                <Lottie options={lottieOptions} />
+                {/* react-lottie's defaultProps get lost when it's loaded lazily, so pass the ones it needs. */}
+                <Lottie options={lottieOptions} eventListeners={[]} speed={1} />
               </div>
 
               <MagicButton
