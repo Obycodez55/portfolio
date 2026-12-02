@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Container } from "./ui";
+import { Container, ResumeButton } from "./ui";
 import { ThemeToggle } from "./ThemeToggle";
 import { person } from "@/content/site";
 
@@ -25,7 +25,10 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <ThemeToggle />
+          <div className="flex items-center gap-3">
+            <ResumeButton />
+            <ThemeToggle />
+          </div>
         </div>
       </Container>
     </header>

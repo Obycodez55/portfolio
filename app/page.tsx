@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Container, SectionHeading, ArrowUpRight } from "@/components/ui";
+import { Container, SectionHeading, ArrowUpRight, ResumeButton } from "@/components/ui";
 import { DotField } from "@/components/motion/DotField";
 import { HeroHeadline } from "@/components/motion/HeroHeadline";
 import { Reveal } from "@/components/motion/Reveal";
@@ -33,7 +33,8 @@ export default function Home() {
               <a href="#experience" className="press inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-accent-ink no-underline">
                 See my experience
               </a>
-              <a href="#contact" className="press inline-flex min-h-12 items-center rounded-full border border-line-strong px-6 font-medium no-underline transition-colors hover:border-accent">
+              <ResumeButton label="Download my resume" />
+              <a href="#contact" className="press inline-flex min-h-12 items-center rounded-full px-4 font-medium text-ink-2 no-underline transition-colors hover:text-accent">
                 Get in touch
               </a>
             </Reveal>
@@ -158,6 +159,10 @@ export default function Home() {
                 Have something worth building? Let’s talk.
               </h2>
               <CopyEmail email={person.email} />
+              <div className="flex flex-wrap items-center gap-3 border-t border-line pt-6">
+                <ResumeButton label="Download my resume" variant="solid" />
+                <span className="text-sm text-muted">Always the latest version.</span>
+              </div>
             </div>
           </Reveal>
         </section>

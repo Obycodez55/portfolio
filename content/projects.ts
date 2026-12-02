@@ -179,7 +179,7 @@ export const projects: Project[] = [
     name: "PNest CLI",
     tag: "Open source · 2025",
     tagline: "A command-line wrapper around the NestJS CLI that starts projects from fuller templates.",
-    card: "Wraps the NestJS CLI and scaffolds new projects from templates, like a REST API with health checks and Swagger already set up. Nest commands pass straight through; a plugin system is in progress.",
+    card: "Wraps the NestJS CLI and scaffolds new projects from templates, like a REST API with health checks and Swagger already set up. Nest commands pass straight through, and plugins add logging or validated config in one command.",
     stack: "TypeScript · Node.js",
     terminal: {
       command: "pnest template rest-api --name my-api",

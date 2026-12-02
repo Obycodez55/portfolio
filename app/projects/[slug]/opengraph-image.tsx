@@ -13,8 +13,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const project = getProject(slug);
   return ogImage({
-    kicker: `Case study · ${project?.tag ?? ""}`,
+    kicker: `Case study by Adebayo Obikoya · ${project?.tag ?? ""}`,
     title: project?.name ?? "Project",
     line: project?.tagline ?? "",
+    photo: false,
   });
 }

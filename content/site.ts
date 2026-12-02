@@ -3,6 +3,16 @@
 
 export const person = {
   name: "Adebayo Obikoya",
+  // Other ways people write or search the name. Only `name` is shown on the
+  // page; these go into the structured data search engines read.
+  alternateNames: [
+    "Obikoya Adebayo",
+    "Adebayo Yusuf Obikoya",
+    "Adebayo Joseph Obikoya",
+    "Obikoya Adebayo Yusuf",
+    "Obikoya Adebayo Joseph",
+    "Obycodez",
+  ],
   roles: ["Backend Engineer", "Product Engineer"],
   location: "Ibadan, Nigeria",
   email: "obikoyaadebayo55@gmail.com",
@@ -13,6 +23,9 @@ export const person = {
 };
 
 export const links = {
+  // obycodez.com/resume redirects here (see next.config.ts), so only this
+  // line changes if the resume moves.
+  resume: "https://flowcv.com/resume/6i5squ1bag",
   github: "https://github.com/Obycodez55",
   linkedin: "https://www.linkedin.com/in/adebayo-obikoya-557b0626a/",
   x: "https://x.com/obikoya_adebayo",
@@ -34,10 +47,13 @@ export type Job = {
   current?: boolean;
   url?: string;
   urlLabel?: string;
+  // One line on what the company does.
   about?: string;
-  summary?: string;
-  highlights?: string[];
+  // Three sentences each. {Braces} mark figures, set in mono and the accent colour.
+  points: string[];
   image?: { src: string; alt: string };
+  // Logos for jobs without a screenshot: `dark` is shown on the light theme.
+  logo?: { light: string; dark: string; alt: string };
 };
 
 export const jobs: Job[] = [
@@ -48,12 +64,11 @@ export const jobs: Job[] = [
     current: true,
     url: "https://rezidant.com",
     urlLabel: "rezidant.com",
-    about:
-      "A property platform for Africa: tenants pay rent monthly, and landlords and managers run their portfolios in one place. I’m the main backend contributor.",
-    highlights: [
-      "Wallets, rent and fee collection, payouts and reconciliation, with maker-checker approvals",
-      "Tenant screening with KYC, credit bureau data and AI-assisted bank statement analysis",
-      "Leasing with multi-party e-signing",
+    about: "A property platform for Africa: tenants pay rent monthly, and landlords and managers run their portfolios in one place.",
+    points: [
+      "Built the money side: wallets, rent and fee collection, payouts and reconciliation, with maker-checker approvals.",
+      "Tenant screening that weighs KYC, credit bureau data and AI-assisted bank statement analysis.",
+      "Leasing with multi-party e-signing.",
     ],
     image: { src: "/images/rezidant.jpg", alt: "The rezidant.com home page" },
   },
@@ -64,10 +79,10 @@ export const jobs: Job[] = [
     url: "https://postpaddy.com",
     urlLabel: "postpaddy.com",
     about: "An AI marketing assistant for small businesses: ads, social posts, pages, campaigns and listings.",
-    highlights: [
-      "Moved a Laravel monolith to modular NestJS with full API compatibility and no cutover downtime",
-      "Built a BullMQ engine for multi-step email and SMS campaigns",
-      "Designed the multi-tenant data model behind PostPaddy Listings",
+    points: [
+      "Moved a Laravel monolith to modular NestJS with full API compatibility across {6 integrations} and zero cutover downtime.",
+      "Built an event-driven BullMQ engine for multi-step email and SMS campaigns, taking the work off API threads.",
+      "Designed the multi-tenant schema and role-based access behind PostPaddy Listings, keeping each merchant’s data separate.",
     ],
     image: { src: "/images/postpaddy.jpg", alt: "The postpaddy.com home page" },
   },
@@ -77,8 +92,12 @@ export const jobs: Job[] = [
     dates: "Nov 2024 – Feb 2025",
     url: "https://ckrowd.com",
     urlLabel: "ckrowd.com",
-    about:
-      "Connects companies with vetted music and creative professionals across Africa and Latin America. I designed and built the APIs behind its apps.",
+    about: "Connects companies with vetted music and creative professionals across Africa and Latin America.",
+    points: [
+      "Moved the backend off a backend-as-a-service onto NestJS and PostgreSQL, ending the vendor dependency.",
+      "Gave the team direct control of performance, data models and scaling.",
+      "Cut API latency after the move and made deployments flexible enough to ship features faster.",
+    ],
     image: { src: "/images/ckrowd.jpg", alt: "The ckrowd.com home page" },
   },
   {
@@ -87,16 +106,26 @@ export const jobs: Job[] = [
     dates: "Oct 2023 – Nov 2024",
     url: "https://theseven.vercel.app",
     urlLabel: "theseven.vercel.app",
-    summary:
-      "Led backend work on client projects, set the team’s coding standards and review process, and taught students software engineering through hands-on projects.",
+    points: [
+      "Led backend work on client projects and made their APIs {30%} more efficient.",
+      "Set the team’s workflows, coding standards and review process, lifting productivity by {25%}.",
+      "Taught students software engineering through hands-on projects.",
+    ],
+    logo: { light: "/images/logo-theseven-light.png", dark: "/images/logo-theseven-dark.png", alt: "The Seven logo" },
   },
   {
     company: "The Tros Initiative",
     role: "Backend Engineer",
+    // FlowCV says Feb – Jul 2024; LinkedIn says May – Aug 2024.
     dates: "May – Aug 2024",
     url: "https://tros-landingpage.vercel.app",
     urlLabel: "tros-landingpage.vercel.app",
-    summary: "Led a team of four building the backend for an IoT rewards app: QR-code identification, payments and rewards.",
+    points: [
+      "Led student engineers from several Nigerian universities on an IoT backend handling telemetry from {50+ devices}.",
+      "Built the QR payment pipeline: {100+ live payments} in a 4-week pilot, with no security or data-integrity incidents.",
+      "Cut cloud costs by {40%} by tuning indexes, query paths and payload sizes.",
+    ],
+    logo: { light: "/images/logo-tros-clear.png", dark: "/images/logo-tros-clear.png", alt: "The Tros Initiative logo" },
   },
 ];
 
@@ -149,7 +178,7 @@ export const funProjects: FunProject[] = [
   },
 ];
 
-export type Post = { title: string; source: "Substack" | "Medium"; date: string; url: string; placeholder?: boolean };
+export type Post = { title: string; source: "Substack" | "Medium"; date: string; url: string };
 
 export const posts: Post[] = [
   {

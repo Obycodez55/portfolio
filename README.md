@@ -25,5 +25,8 @@ npm run dev
 
 - `app/page.tsx`: the home page
 - `app/projects/[slug]/page.tsx`: case study pages, one per project
-- `app/opengraph-image.tsx`, `app/projects/[slug]/opengraph-image.tsx`: link preview images
+- `app/opengraph-image.jpg`: the home page's link preview, kept as a small JPEG so WhatsApp shows it (regenerate it from `ogImage()` in `app/og.tsx` if the headline or photo changes)
+- `app/projects/[slug]/opengraph-image.tsx`: case study link previews
+- `app/icon.tsx`, `app/apple-icon.tsx`: the "AO" monogram favicon, until there's a logo
+- `/resume` redirects to the live FlowCV resume (`links.resume` in `content/site.ts`)
 - `components/motion/`: the animated pieces (hero dot field, headline, terminal, ledger transfer, border glow, reveals)

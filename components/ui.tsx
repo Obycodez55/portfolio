@@ -26,6 +26,28 @@ export function ArrowUpRight({ size = 14, className = "" }: { size?: number; cla
   );
 }
 
+export function DownloadIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+    </svg>
+  );
+}
+
+// Every resume link goes through obycodez.com/resume (see next.config.ts).
+export function ResumeButton({ label = "Resume", variant = "outline" }: { label?: string; variant?: "outline" | "solid" }) {
+  const look =
+    variant === "solid"
+      ? "bg-accent text-accent-ink font-semibold"
+      : "border border-line-strong font-medium transition-colors hover:border-accent hover:text-accent";
+  return (
+    <a href="/resume" target="_blank" rel="noreferrer" className={`press inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-[15px] no-underline ${look}`}>
+      <DownloadIcon />
+      {label}
+    </a>
+  );
+}
+
 export function ExternalPill({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <a
