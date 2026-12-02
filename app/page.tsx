@@ -15,31 +15,33 @@ export default function Home() {
     <>
       <section aria-label="Introduction" className="relative">
         <DotField />
-        <Container className="relative grid items-center gap-16 pt-16 pb-24 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)]">
-          <div className="flex min-w-0 flex-col gap-7">
-            <p className="text-[15px] text-muted">
+        <Container className="relative grid items-center gap-16 pt-6 pb-14 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] md:pt-16 md:pb-24">
+          <div className="flex min-w-0 flex-col gap-6 md:gap-7">
+            {/* On phones the photo sits up here, small, instead of a full-width block below. */}
+            <Image src={person.photo} alt={person.name} width={88} height={88} priority className="size-[88px] rounded-2xl border border-line object-cover object-[50%_30%] md:hidden" />
+            <p className="text-sm text-muted md:text-[15px]">
               {person.roles.join(" · ")} · {person.location}
             </p>
             <HeroHeadline />
             <Reveal delay={0.75}>
-              <p className="max-w-[54ch] text-lg text-ink-2">
+              <p className="max-w-[54ch] text-base text-ink-2 md:text-lg">
                 For about {years} years I’ve been building software professionally and solving the problems that come with it,
                 mostly in the part users never see: APIs, data models, queues and the rules that keep data correct. I’ve led teams,
                 taught students, and I build things on the side, some serious and some just for fun. Writing code keeps getting
                 cheaper. Knowing what to build, and building it so it holds up, does not.
               </p>
             </Reveal>
-            <Reveal delay={0.85} className="flex flex-wrap gap-3.5">
-              <a href="#experience" className="press inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-accent-ink no-underline">
+            <Reveal delay={0.85} className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-3.5">
+              <a href="#experience" className="press inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-semibold text-accent-ink no-underline">
                 See my experience
               </a>
               <ResumeButton label="Download my resume" />
-              <a href="#contact" className="press inline-flex min-h-12 items-center rounded-full px-4 font-medium text-ink-2 no-underline transition-colors hover:text-accent">
+              <a href="#contact" className="press inline-flex min-h-12 items-center justify-center rounded-full px-4 font-medium text-ink-2 no-underline transition-colors hover:text-accent">
                 Get in touch
               </a>
             </Reveal>
           </div>
-          <Reveal delay={0.2} className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] border border-line">
+          <Reveal delay={0.2} className="relative hidden aspect-[4/5] w-full overflow-hidden rounded-[20px] border border-line md:block">
             <Image src={person.photo} alt={person.name} fill priority sizes="(min-width: 768px) 480px, 92vw" className="object-cover object-[50%_30%]" />
           </Reveal>
         </Container>
@@ -48,7 +50,7 @@ export default function Home() {
       <Container>
         <Experience />
 
-        <section aria-labelledby="testimonials" className="flex flex-col gap-8 py-16">
+        <section aria-labelledby="testimonials" className="flex flex-col gap-8 py-12 md:py-16">
           <SectionHeading id="testimonials" title="What people say" />
           <div className="grid gap-5 md:grid-cols-2">
             {testimonials.map((t, i) => (
@@ -68,11 +70,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section aria-labelledby="projects" className="flex flex-col gap-8 py-16">
+        <section aria-labelledby="projects" className="flex flex-col gap-8 py-12 md:py-16">
           <SectionHeading id="projects" title="Projects" lead="Things I’ve built outside my jobs." />
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {projects.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 2) * 0.06}>
+              <Reveal key={p.slug} delay={(i % 2) * 0.06} className="min-w-0">
                 <ProjectCard project={p} />
               </Reveal>
             ))}
@@ -106,7 +108,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section aria-labelledby="writing" className="flex flex-col gap-8 py-16">
+        <section aria-labelledby="writing" className="flex flex-col gap-8 py-12 md:py-16">
           <SectionHeading id="writing" title="Writing" />
           <ul className="grid list-none gap-4 p-0 md:grid-cols-2">
             {posts.map((post, i) => (
@@ -129,7 +131,7 @@ export default function Home() {
           </ul>
         </section>
 
-        <section aria-labelledby="about" className="grid gap-12 py-16 md:grid-cols-2">
+        <section aria-labelledby="about" className="grid gap-8 py-12 md:grid-cols-2 md:gap-12 md:py-16">
           <div className="flex flex-col gap-5">
             <h2 id="about" className="font-display text-[40px] font-semibold tracking-[-0.02em]">
               About
@@ -152,7 +154,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section aria-labelledby="contact" className="pt-20 pb-12">
+        <section aria-labelledby="contact" className="pt-12 pb-10 md:pt-20 md:pb-12">
           <Reveal>
             <div className="flex flex-col gap-6 rounded-3xl border border-line bg-surface p-[clamp(32px,6vw,72px)]">
               <h2 id="contact" className="max-w-[20ch] font-display text-[clamp(34px,4.4vw,60px)] leading-[1.08] font-semibold tracking-[-0.03em]">

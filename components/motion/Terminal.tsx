@@ -45,14 +45,14 @@ export function Terminal({ command, output, title = "code — bash", compact = f
   const args = rest.join(" ");
 
   return (
-    <div ref={ref} className="overflow-hidden rounded-[14px] border border-line bg-[#0b0d10] text-[#e6e8eb]" aria-label={`Terminal running ${command}`} role="img">
+    <div ref={ref} className="max-w-full min-w-0 overflow-hidden rounded-[14px] border border-line bg-[#0b0d10] text-[#e6e8eb]" aria-label={`Terminal running ${command}`} role="img">
       <div className="flex items-center gap-2 border-b border-[#1f242b] bg-[#12151a] px-4 py-3">
         <span className="size-3 rounded-full bg-[#3a414c]" />
         <span className="size-3 rounded-full bg-[#3a414c]" />
         <span className="size-3 rounded-full bg-[#3a414c]" />
         <span className="flex-1 text-center text-[13px] text-[#9ba3ae]">{title}</span>
       </div>
-      <div className={`overflow-x-auto px-6 py-5 font-mono leading-[1.75] ${compact ? "min-h-[248px] text-[13px]" : "min-h-[320px] text-[15px]"}`}>
+      <div className={`overflow-x-auto px-4 py-4 font-mono leading-[1.75] sm:px-6 sm:py-5 ${compact ? "min-h-[248px] text-[12px] sm:text-[13px]" : "min-h-[320px] text-[12px] sm:text-[15px]"}`}>
         <div className="whitespace-pre">
           <span className="text-[#7fd1a8]">$ </span>
           <span className="text-[#e9b44c]">{name}</span>

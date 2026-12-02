@@ -41,7 +41,7 @@ export function ResumeButton({ label = "Resume", variant = "outline" }: { label?
       ? "bg-accent text-accent-ink font-semibold"
       : "border border-line-strong font-medium transition-colors hover:border-accent hover:text-accent";
   return (
-    <a href="/resume" target="_blank" rel="noreferrer" className={`press inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-[15px] no-underline ${look}`}>
+    <a href="/resume" target="_blank" rel="noreferrer" className={`press inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] no-underline ${look}`}>
       <DownloadIcon />
       {label}
     </a>

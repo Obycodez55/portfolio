@@ -64,7 +64,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         Back to projects
       </Link>
 
-      <header className="flex flex-col gap-4 pt-14 pb-10">
+      <header className="flex flex-col gap-4 pt-10 pb-8 md:pt-14 md:pb-10">
         <p className="text-sm text-accent">{project.tag}</p>
         <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
           <h1 className="w-fit font-display text-[clamp(44px,6.5vw,88px)] leading-none font-semibold tracking-[-0.04em]">{project.name}</h1>
@@ -103,7 +103,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         )}
       </ViewTransition>
 
-      <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-y border-line py-5">
+      <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-line py-5 sm:flex sm:flex-wrap sm:gap-x-10">
         {project.facts.map((f) => (
           <div key={f.label} className="flex min-w-0 flex-col gap-0.5">
             <dt className="text-xs tracking-[0.06em] text-muted uppercase">{f.label}</dt>

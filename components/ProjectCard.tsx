@@ -9,7 +9,7 @@ import { Terminal } from "./motion/Terminal";
 // so clicking a card grows them into that page (400ms).
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <Link href={`/projects/${project.slug}`} className="press block no-underline">
+    <Link href={`/projects/${project.slug}`} className="press block min-w-0 no-underline">
       <GlowCard radius={20} className="flex h-full flex-col gap-5 p-4 pb-7">
         <ViewTransition name={`project-media-${project.slug}`} share="morph" default="none">
           {project.image ? (

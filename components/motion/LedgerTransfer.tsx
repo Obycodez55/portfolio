@@ -37,25 +37,51 @@ export function LedgerTransfer() {
     return () => timers.forEach(clearTimeout);
   }, [inView, reduce, run]);
 
-  const tokenX = step >= 3 ? 498 : step >= 1 ? 258 : 18;
+  // Phones get the same diagram running top to bottom instead of left to right.
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setNarrow(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const hop = step >= 3 ? 2 : step >= 1 ? 1 : 0;
+  const token = narrow ? `translate(186px, ${16 + hop * 140}px)` : `translate(${18 + hop * 240}px, 46px)`;
   const fresh = step < 0;
 
   return (
     <div ref={ref} className="flex flex-col gap-6">
-      <div className="grid items-center gap-6 rounded-3xl border border-line bg-surface p-6 sm:p-8 xl:grid-cols-[600px_minmax(0,1fr)]">
+      <div className="grid items-center gap-6 rounded-3xl border border-line bg-surface p-5 sm:p-8 xl:grid-cols-[600px_minmax(0,1fr)]">
         <div className="max-w-full overflow-x-auto">
-          <div className="relative h-[220px] w-[600px]" role="img" aria-label="A ₦5,000 transfer moves from the sender’s app to the API, where KYC, fraud and idempotency checks pass, and into the ledger.">
-            <span aria-hidden="true" className="absolute top-[131px] left-[120px] h-0.5 w-[120px] bg-line-strong" />
-            <span aria-hidden="true" className="absolute top-[131px] left-[360px] h-0.5 w-[120px] bg-line-strong" />
-            {NODES.map((n) => {
+          <div
+            className={`relative ${narrow ? "mx-auto h-[344px] w-[330px]" : "h-[220px] w-[600px]"}`}
+            role="img"
+            aria-label="A ₦5,000 transfer moves from the sender’s app to the API, where KYC, fraud and idempotency checks pass, and into the ledger."
+          >
+            {narrow ? (
+              <>
+                <span aria-hidden="true" className="absolute top-16 left-[84px] h-[76px] w-0.5 bg-line-strong" />
+                <span aria-hidden="true" className="absolute top-[204px] left-[84px] h-[76px] w-0.5 bg-line-strong" />
+              </>
+            ) : (
+              <>
+                <span aria-hidden="true" className="absolute top-[131px] left-[120px] h-0.5 w-[120px] bg-line-strong" />
+                <span aria-hidden="true" className="absolute top-[131px] left-[360px] h-0.5 w-[120px] bg-line-strong" />
+              </>
+            )}
+            {NODES.map((n, i) => {
               const on = n.on(step);
               return (
                 <div
                   key={n.label}
                   aria-hidden="true"
-                  className="absolute top-[100px] flex h-16 w-[120px] flex-col items-center justify-center rounded-xl border transition-colors duration-200 ease-out"
+                  className="absolute flex h-16 flex-col items-center justify-center rounded-xl border transition-colors duration-200 ease-out"
                   style={{
-                    left: n.x,
+                    left: narrow ? 0 : n.x,
+                    top: narrow ? i * 140 : 100,
+                    width: narrow ? 170 : 120,
                     borderColor: on ? "var(--accent)" : "var(--line-strong)",
                     background: on ? "color-mix(in srgb, var(--accent) 14%, var(--surface))" : "var(--surface)",
                   }}
@@ -67,9 +93,9 @@ export function LedgerTransfer() {
             })}
             <span
               aria-hidden="true"
-              className="absolute top-[46px] left-0 flex h-8 w-[84px] items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-ink tabular-nums"
+              className="absolute top-0 left-0 flex h-8 w-[84px] items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-ink tabular-nums"
               style={{
-                transform: `translateX(${tokenX}px)`,
+                transform: token,
                 opacity: step >= 0 && step < 4 ? 1 : 0,
                 transition: step <= 0 ? "opacity 200ms ease-out" : "transform 450ms cubic-bezier(0.77,0,0.175,1), opacity 200ms ease-out",
               }}
@@ -78,14 +104,14 @@ export function LedgerTransfer() {
             </span>
             <span
               aria-hidden="true"
-              className="absolute top-[178px] left-[150px] w-[300px] text-center text-[13px] text-ink-2"
+              className={`absolute text-[13px] text-ink-2 ${narrow ? "top-[196px] left-[186px] w-[140px] text-left text-xs" : "top-[178px] left-[150px] w-[300px] text-center"}`}
               style={{ opacity: step >= 2 ? 1 : 0, transition: fresh ? "none" : "opacity 300ms ease-out" }}
             >
               KYC, fraud and idempotency checks pass
             </span>
           </div>
         </div>
-        <div className="flex min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-bg px-6 py-5">
+        <div className="flex min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-bg px-4 py-4 sm:px-6 sm:py-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="font-semibold">Journal entry</span>
             <span className="text-[13px] text-muted">transfer with a ₦10 fee</span>

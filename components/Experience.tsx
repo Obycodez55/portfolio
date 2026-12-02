@@ -19,7 +19,7 @@ export function Experience() {
   const { scrollYProgress } = useScroll({ target: list, offset: ["start 60%", "end 60%"] });
 
   return (
-    <section aria-labelledby="experience" className="flex flex-col gap-12 py-16">
+    <section aria-labelledby="experience" className="flex flex-col gap-10 py-12 md:gap-12 md:py-16">
       <SectionHeading id="experience" title="Experience" />
       <ol ref={list} className="relative flex list-none flex-col gap-16 p-0">
         <span aria-hidden="true" className="absolute top-2.5 bottom-0 left-[13px] w-0.5 rounded bg-line md:left-[223px]" />
