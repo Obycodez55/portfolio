@@ -1,6 +1,6 @@
 // Featured projects and their case studies.
-// Cliqpay's case study is the approved design. MSSNUI Finance, Haystack and
-// PNest are drafts written from their READMEs and repos: review before launch.
+// Cliqpay's case study is the approved design. Stakeout, MSSNUI Finance, Haystack
+// and PNest are drafts written from their READMEs and repos: review before launch.
 
 export type Fact = { label: string; value: string };
 export type Decision = { title: string; body: string };
@@ -19,6 +19,8 @@ export type Project = {
   why: { heading: string; body: string[] };
   features?: string[];
   ledgerDemo?: boolean;
+  // A recorded walkthrough; each moment jumps the video to that second.
+  demo?: { src: string; poster: string; label: string; moments: { at: number; title: string }[] };
   architecture?: { name: string; detail: string }[];
   decisions: Decision[];
   status: string;
@@ -81,6 +83,79 @@ export const projects: Project[] = [
     ],
     // TODO: launch date and first users, once live.
     status: "The backend is deployed to staging. A team of friends is building the Expo mobile app and the admin dashboard against its API.",
+  },
+  {
+    slug: "stakeout",
+    name: "Stakeout",
+    tag: "Building · 2026",
+    tagline: "Watches a live stream for you and tells you when something happens.",
+    card: "Paste a live stream link and say what you care about in plain English. Stakeout listens, builds a timeline of moments and sends an alert that links back to the exact point where it happened.",
+    stack: "FastAPI · Redis Streams · PostgreSQL · Next.js",
+    image: { src: "/images/stakeout-timeline.jpg", alt: "Stakeout’s hype graph above a moment card: City go 3-0 up" },
+    links: [{ label: "GitHub", url: "https://github.com/Obycodez55/stakeout" }],
+    facts: [
+      { label: "Role", value: "Sole engineer" },
+      { label: "Timeline", value: "December 2026 – present" },
+      { label: "Stack", value: "Python, FastAPI, Redis Streams, PostgreSQL, Next.js" },
+      { label: "Status", value: "First version runs locally; not live yet" },
+    ],
+    why: {
+      heading: "Why I built it",
+      body: [
+        "Live streams are hard to follow when you can’t sit through the whole thing. You leave one running, look away for a few minutes, and you’ve missed the announcement, the goal or the price reveal you were waiting for. Stakeout does the watching.",
+      ],
+    },
+    demo: {
+      src: "/videos/stakeout-demo.mp4",
+      poster: "/images/stakeout-poster.jpg",
+      label: "Stakeout demo, 95 seconds",
+      moments: [
+        { at: 0, title: "The problem" },
+        { at: 9, title: "Paste a live link" },
+        { at: 18, title: "Say what to watch for" },
+        { at: 27, title: "The timeline builds" },
+        { at: 36, title: "Jump from a hype peak" },
+        { at: 45, title: "Open the stream at that second" },
+        { at: 68, title: "The alert on Telegram" },
+        { at: 75, title: "How it works" },
+        { at: 85, title: "What’s next" },
+      ],
+    },
+    features: [
+      "Follows YouTube and Twitch live streams",
+      "Alerts written in plain English: “Tell me when someone scores”",
+      "A live timeline of moments, with a graph of the stream’s energy",
+      "Alerts on Telegram or web push",
+      "Every moment links to that point in the stream",
+    ],
+    architecture: [
+      { name: "Capture", detail: "streamlink and ffmpeg, in short segments" },
+      { name: "Perception", detail: "Speech to text, chat, audio and scene changes" },
+      { name: "Understanding", detail: "Moments timeline and hype meter" },
+      { name: "Triggers", detail: "Plain-English rules checked against the transcript" },
+      { name: "Delivery", detail: "Live web app, web push, Telegram" },
+      { name: "Plumbing", detail: "Python workers on Redis Streams, PostgreSQL" },
+    ],
+    decisions: [
+      {
+        title: "Each stream is processed once",
+        body: "Everyone following a stream shares one capture and one timeline, so the cost of running models grows with the number of streams, not the number of followers.",
+      },
+      {
+        title: "Alerts don’t wait for the timeline",
+        body: "Triggers read the transcript directly instead of waiting for a moment to be written. A cheap filter runs first, then a fast model, then a stronger one to confirm, because an alert has to arrive while it still matters.",
+      },
+      {
+        title: "No model is wired in",
+        body: "Speech, vision and language models sit behind one interface, so switching provider is a configuration change and development can run on local models.",
+      },
+      {
+        title: "Recorded streams are the test bed",
+        body: "A live stream can’t be rerun. Recorded ones can be replayed through the same pipeline, which makes trigger accuracy and delay something to measure instead of guess.",
+      },
+    ],
+    status: "The first version took about two weeks and isn’t live yet: I’m still working out how to host it sustainably, since running AI models on live streams costs money. Next are a browser extension, “What did I miss?” catch-ups and questions answered with timestamps.",
+    draft: true,
   },
   {
     slug: "mssnui-finance",

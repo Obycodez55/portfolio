@@ -7,6 +7,7 @@ import { Container, ExternalPill } from "@/components/ui";
 import { Reveal } from "@/components/motion/Reveal";
 import { Terminal } from "@/components/motion/Terminal";
 import { LedgerTransfer } from "@/components/motion/LedgerTransfer";
+import { DemoVideo } from "@/components/motion/DemoVideo";
 import { getProject, projects } from "@/content/projects";
 
 export function generateStaticParams() {
@@ -136,6 +137,15 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </section>
         ) : null}
       </div>
+
+      {project.demo ? (
+        <section className="flex flex-col gap-6 pt-16">
+          <div className="mx-auto w-full max-w-[68ch]">
+            <H2>See it work</H2>
+          </div>
+          <DemoVideo {...project.demo} />
+        </section>
+      ) : null}
 
       {project.ledgerDemo ? (
         <section className="flex flex-col gap-6 pt-16">
